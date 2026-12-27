@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokebub — Kopi & Camilan</title>
+<meta name="claude:search" content="Website kedai kopi Pokebub berbahasa Indonesia. Pengunjung melihat menu kopi dan makanan beserta rating, memesan lewat keranjang belanja dengan diskon paket tiga kopi, dan menemukan alamat toko. Tampilan terang bernuansa biru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--primary:#1257E3;--primary-h:#0E46BD;--surface:#FCFCFE;--card:#fff;--tray:#EEF2F8;--tint:#DCEBFD;--ink:#0B1220;--ink-h:#1B2740;--muted:#5A6475;--sky-top:#1552C8;--sky:#1B63D6;--sky-low:#4A90EA;--hair:rgba(11,18,32,.08);--hair2:rgba(11,18,32,.16);--error:#C5221F;--error-bg:#FDE7E5;--ok:#176B39;--ok-bg:#DFF5E4;--shadow:rgba(18,52,120,.14);--glow:rgba(18,87,227,.32);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--surface);color:var(--ink);font:400 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.figt{font-family:Figtree,Inter,system-ui,sans-serif;font-weight:500;text-wrap:balance}
+p{text-wrap:pretty}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.hero :focus-visible,.on-sky :focus-visible{outline-color:#fff}
+.hero .face :focus-visible{outline-color:var(--primary)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+@media(min-width:768px){.wrap{width:min(1200px,100% - 64px)}}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;left:16px;top:-80px;z-index:60;background:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 24px 48px -16px var(--shadow)}
+.skip:focus{top:16px}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:15px;transition:background-color .16s,transform .16s}
+.btn .disc{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--primary);margin-right:-16px}
+.btn .disc svg{width:16px;height:16px}
+.primary{background:var(--primary);color:#fff;box-shadow:0 12px 24px -6px var(--glow)}
+.primary:hover{background:var(--primary-h)}
+.ink{background:var(--ink);color:#fff}
+.ink:hover{background:var(--ink-h)}
+.ink .disc{color:var(--ink)}
+.second{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2)}
+.second:hover{background:var(--tray)}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--primary);font-weight:500;font-size:15px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.link svg{width:16px;height:16px}
+
+/* header */
+header{position:fixed;z-index:30;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;color:#fff;margin-inline:auto;transition:all .32s var(--ease)}
+.brand{display:flex;align-items:center;gap:8px;font:600 23px Figtree,sans-serif;letter-spacing:-.02em;min-height:44px}
+.brand svg{width:26px;height:26px;fill:currentColor}
+.nav{display:none;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);backdrop-filter:blur(12px)}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:500;font-size:15px}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.actions{display:flex;gap:8px}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 0 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:500;font-size:15px}
+.badge{min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.menubtn{min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;display:flex;align-items:center;gap:8px}
+header.float{top:8px;left:8px;right:8px;height:60px;max-width:1120px;padding:0 8px 0 16px;border-radius:999px;color:var(--ink);background:rgba(255,255,255,.76);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 0 0 1px rgba(11,18,32,.06),0 14px 36px -18px rgba(18,52,120,.32)}
+header.float .brand svg{color:var(--primary)}
+header.float .nav{background:none;box-shadow:none;backdrop-filter:none}
+header.float .nav a:hover{background:var(--tray)}
+header.float .cartbtn{background:var(--primary);color:#fff}
+header.float .badge{background:#fff;color:var(--primary)}
+header.float :focus-visible{outline-color:var(--primary)}
+@media(min-width:768px){header{height:80px;padding:0 32px}header.float{top:14px;left:24px;right:24px;height:64px;padding:0 8px 0 24px}}
+@media(min-width:1024px){.nav{display:flex}.menubtn{display:none}}
+@media(max-width:400px){.cartbtn .t{display:none}.cartbtn{padding:0 8px 0 12px}.brand{font-size:20px}}
+
+/* hero */
+.hero{position:relative;color:#fff;text-align:center;overflow:hidden;padding:96px 0 0;isolation:isolate;background:linear-gradient(var(--sky-top),var(--sky) 60%,var(--sky-low));
+ -webkit-mask:radial-gradient(168% 100% at 50% 0,#000 99.8%,transparent 100%);mask:radial-gradient(168% 100% at 50% 0,#000 99.8%,transparent 100%)}
+.hero .bg{position:absolute;inset:0;z-index:-3;background:url(img/header.jpg) 72% 100%/cover}
+.hero .scrim{position:absolute;inset:0;z-index:-2;background:linear-gradient(rgba(21,82,200,.97),rgba(21,82,200,.92) 45%,rgba(27,99,214,.55) 72%,rgba(27,99,214,.12))}
+.hero .grid{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:56px 56px;background-position:center top;-webkit-mask:linear-gradient(#000 38%,transparent 70%);mask:linear-gradient(#000 38%,transparent 70%)}
+.hero .light{position:absolute;z-index:-1;width:380px;height:380px;margin:-190px;border-radius:50%;background:radial-gradient(rgba(176,212,255,.28),transparent 70%);left:-999px;top:0;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px 0 6px;border-radius:999px;background:var(--tray);font-size:14px;font-weight:500;color:var(--ink)}
+.pill i{width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center}
+.pill i svg{width:12px;height:12px;stroke-width:2.2}
+.on-sky .pill,.hero .copy .pill{background:rgba(11,18,32,.16);color:#fff}
+.on-sky .pill i,.hero .copy .pill i{background:#fff;color:var(--primary)}
+h1{font-size:clamp(36px,2.286vw + 27px,60px);line-height:1.08;letter-spacing:-.035em;max-width:880px;margin:14px auto 0}
+h1 span{display:block}
+.intro{max-width:560px;margin:16px auto 0;color:#EDF4FF;font-size:clamp(16px,.19vw + 15.3px,18px);line-height:1.5}
+.cta{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:24px}
+.cta .btn{width:min(320px,100% - 40px)}
+.hero .second{box-shadow:none}
+@media(min-width:600px){.cta{flex-direction:row;justify-content:center}.cta .btn{width:auto}}
+.stacks{display:grid;justify-content:center;gap:32px;margin:40px auto 0;width:min(400px,100% - 64px);grid-template-columns:100%;text-align:left;color:var(--ink);height:330px}
+.rim{border-radius:28px;padding:8px;background:rgba(255,255,255,.28);box-shadow:0 0 0 1px rgba(255,255,255,.32),0 24px 48px -16px var(--shadow);backdrop-filter:blur(16px);animation:rise .64s var(--ease) both}
+.face{background:#fff;border-radius:20px;padding:16px 20px}
+.side{display:none}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--tray);box-shadow:inset 0 0 0 1px var(--hair);flex:none}
+.cap{font-size:13px;color:var(--muted);line-height:1.4}
+.ui{font-size:15px;font-weight:600;line-height:1.3}
+.line{border-top:1px solid var(--hair);margin-top:14px;padding-top:14px}
+.fig{font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.ok{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:13px;font-weight:500}
+@media(min-width:1024px){.hero{-webkit-mask-image:radial-gradient(117% 100% at 50% 0,#000 99.8%,transparent 100%);mask-image:radial-gradient(117% 100% at 50% 0,#000 99.8%,transparent 100%)}
+ .stacks{width:min(1100px,100% - 96px);grid-template-columns:repeat(3,1fr)}.side{display:block;align-self:start;margin-top:64px}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* section */
+section{padding-top:64px}
+@media(min-width:768px){section{padding-top:80px}}
+@media(min-width:1024px){section{padding-top:96px}}
+.head{text-align:center;max-width:760px;margin:0 auto 48px;display:flex;flex-direction:column;align-items:center;gap:16px}
+h2{font-size:clamp(28px,1.143vw + 23.5px,40px);line-height:1.15;letter-spacing:-.025em}
+h2 em{font-style:normal;color:var(--primary);white-space:nowrap}
+.head p{color:var(--muted);max-width:560px;font-size:clamp(16px,.19vw + 15.3px,18px)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);max-width:456px;margin:-16px auto 40px;padding:4px;background:var(--tray);border-radius:999px}
+.seg button{min-height:44px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--hair)}
+.group{margin-bottom:48px}
+.group>.row{margin-bottom:16px;flex-wrap:wrap}
+h3{font-size:clamp(20px,.38vw + 18.5px,24px);line-height:1.25;letter-spacing:-.02em}
+.tag{display:inline-flex;min-height:24px;align-items:center;padding:0 10px;border-radius:999px;background:var(--tray);font-size:13px;color:var(--muted)}
+.tray{background:var(--tray);border-radius:28px;padding:8px;display:flex}
+.card{background:linear-gradient(to top,var(--tint),#fff 45%);border-radius:20px;box-shadow:0 0 0 1px var(--hair);padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.beans{display:grid;gap:24px;grid-template-columns:1fr;align-items:center}
+.beans .photo{aspect-ratio:4/5;object-fit:cover;object-position:50% 62%;width:100%;border-radius:14px}
+.beans .featured{order:-1}
+.beans .featured .card{background:linear-gradient(var(--sky-top),var(--sky));color:#fff}
+.featured .cap,.featured .rate span{color:#EDF4FF}
+.featured .link{color:#fff;text-decoration:underline}
+@media(min-width:768px){.beans{grid-template-columns:repeat(3,1fr);gap:20px}.beans .featured{order:0}.beans .featured .card{padding-block:28px}}
+@media(min-width:768px) and (max-width:1023px){.beans{grid-template-columns:1fr 1fr}.beans .featured{order:-1;grid-column:1/-1}.beans .featured .photo{aspect-ratio:16/11}}
+.list{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:768px){.list{grid-template-columns:1fr 1fr}}
+.list .card{flex-direction:row;gap:16px}
+.list .photo{width:160px;align-self:stretch;min-height:160px;object-fit:cover;border-radius:14px;flex:none}
+.body{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+@media(max-width:479px){.list .card{flex-direction:column}.list .photo{width:100%;aspect-ratio:4/3}}
+.rate{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.rate span{font-weight:400;color:var(--muted)}
+.stars{display:inline-block;width:80px;height:16px;background:linear-gradient(90deg,#F0A318 var(--p),#C9D1DE var(--p));-webkit-mask:var(--star) 0 0/16px 16px repeat-x;mask:var(--star) 0 0/16px 16px repeat-x}
+.price{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.add{min-height:44px;padding:0 18px;gap:8px}
+.featured .add{background:var(--ink);box-shadow:none}
+
+/* paket */
+.on-sky{background:linear-gradient(var(--sky-top),var(--sky));color:#fff;border-radius:28px;position:relative;overflow:hidden}
+.bundle{display:grid;gap:24px;padding:32px 20px;align-items:center;margin-top:32px}
+.bundle img{border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%}
+.bundle .t{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.bundle p{color:#EDF4FF}
+.bundle s{font-size:18px;color:#EDF4FF}
+@media(min-width:768px){.bundle{grid-template-columns:1fr 1fr;padding:48px;gap:48px}}
+
+/* tentang & kontak */
+.split{display:grid;gap:32px;align-items:center}
+.split>img{width:100%;border-radius:28px;aspect-ratio:3/2;object-fit:cover;border:8px solid var(--tray)}
+.split .head{text-align:left;align-items:flex-start;margin:0}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:48px}}
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{display:flex;gap:10px;align-items:center}
+.checks svg{color:var(--primary)}
+.contact{display:grid;gap:20px}
+@media(min-width:900px){.contact{grid-template-columns:1fr 1fr}}
+.contact .card{padding:24px;gap:14px}
+.icon{width:36px;height:36px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center;flex:none}
+.social a{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--hair)}
+.social a:hover{background:var(--tray)}
+.social a .go{margin-left:auto;color:var(--primary)}
+address{font-style:normal;font-size:18px}
+
+footer{margin-top:80px;overflow:hidden;text-align:center}
+footer .wrap{border-top:1px solid var(--hair);padding-top:24px;display:flex;flex-direction:column;gap:8px;align-items:center}
+@media(min-width:768px){footer .wrap{flex-direction:row;justify-content:space-between}}
+.word{font:500 min(24vw,330px)/1 Figtree,sans-serif;letter-spacing:-.05em;margin-bottom:-.2em;margin-top:40px;background:linear-gradient(rgba(21,82,200,.72),rgba(21,82,200,.2)),url(img/header.jpg) center 80%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+
+/* dialog */
+dialog{border:0;color:var(--ink);background:var(--surface);box-shadow:0 24px 48px -16px var(--shadow)}
+dialog::backdrop{background:rgba(11,18,32,.48)}
+dialog[open]{animation:in .32s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+body:has(dialog[open]){overflow:hidden}
+.close{width:44px;height:44px;border-radius:50%;background:var(--tray);display:grid;place-items:center;flex:none}
+#cart{margin:0 0 0 auto;height:100%;max-height:100%;width:min(520px,100%);max-width:100%;padding:0}
+#cart[open]{display:flex;flex-direction:column}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--hair)}
+.items{flex:1;overflow:auto;padding:8px 20px;min-height:120px}
+.item{display:grid;grid-template-columns:72px 1fr 44px;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--hair);align-items:start}
+.item img{width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 62%;grid-row:span 2}
+.del{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--error)}
+.del:hover{background:var(--error-bg)}
+.qtyrow{grid-column:2/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty{display:flex;align-items:center;background:var(--tray);border-radius:999px}
+.qty button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty output{min-width:28px;text-align:center;font-weight:600}
+.sum{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);background:#fff;display:grid;gap:8px}
+.sum .row{justify-content:space-between}
+.disc-row{color:var(--ok)}
+.empty{text-align:center;padding:48px 0;display:grid;gap:16px;justify-items:center;color:var(--muted)}
+.hint{background:var(--tint);border-radius:14px;padding:12px 16px;font-size:14px;margin-top:12px}
+#detail{margin:auto;width:min(720px,100% - 32px);max-height:calc(100% - 32px);border-radius:28px;padding:8px;background:var(--tray)}
+#detail .face{display:grid;gap:20px;padding:20px}
+#detail img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%}
+@media(min-width:640px){#detail .face{grid-template-columns:1fr 1fr}#detail img{height:100%;aspect-ratio:auto}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+dt{color:var(--muted)}
+.info{display:flex;flex-direction:column;gap:12px}
+#menu{margin:0;width:100%;height:100%;max-width:100%;max-height:100%;padding:12px 20px 32px}
+#menu a.l{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--hair);font:500 22px Figtree,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .16s;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="bean" viewBox="0 0 512.036 512.036"><g transform="translate(-1)"><path d="M274.108,314.855c0-60.655,49.766-110.003,110.933-110.003c54.426,0,93.926-35.627,93.926-84.71v-16.887
+				c-10.103-5.897-21.811-9.335-34.33-9.335h-8.533c-98.739,0-179.063,80.333-179.063,179.072c0,17.263,6.477,33.007,17.067,45.056
+				V314.855z"/><path d="M496.037,117.339v2.799c0,58.982-46.686,101.786-111.002,101.786c-51.755,0-93.858,41.694-93.858,92.928v17.246
+				c10.086,5.871,21.768,9.293,34.253,9.293h8.533c98.748,0,179.072-80.333,179.072-179.072
+				C513.036,145.09,506.584,129.38,496.037,117.339z"/><path d="M127.937,148.747c-0.188,0.444-0.427,0.862-0.7,1.263c-14.029,20.983-18.475,46.251-12.186,69.333
+				c6.084,22.374,21.905,40.713,44.544,51.644l16.777,7.159c9.779-6.383,18.099-15.07,23.663-25.924l3.9-7.612
+				c21.427-41.813,24.858-89.199,9.677-133.427C197.8,65.137,163.982,28.094,118.38,6.872c-16.282-7.578-34.15-8.525-50.355-4.07
+				l2.85,1.434C128.176,30.902,152.812,93.075,127.937,148.747z"/><path d="M105.561,283.339c9.907,4.617,20.412,6.801,30.771,6.801c6.409,0,12.757-0.862,18.876-2.475l-2.671-1.143
+				c-27.52-13.286-46.558-35.49-53.956-62.694c-7.518-27.622-2.389-57.711,14.054-82.679c20.489-46.763-0.563-98.918-49.186-121.549
+				L47.85,11.783c-9.924,6.391-18.312,15.223-23.945,26.214l-3.9,7.603c-21.427,41.813-24.858,89.207-9.677,133.436
+				C26.141,225.073,59.968,262.125,105.561,283.339z"/><path d="M163.548,402.707c42.24,42.453,88.457,43.58,130.159,3.157c0.23-0.222,0.469-0.427,0.725-0.623l11.597-8.96
+				c-3.217-12.39-10.018-23.663-19.942-32.58l-6.306-5.76c-75.034-69.478-191.454-66.603-259.354,6.221
+				C8.71,375.998,2.02,391.188,1.184,407.367l3.157-2.449C58.801,355.68,115.514,354.742,163.548,402.707z"/><path d="M151.466,414.757c-41.779-41.719-87.603-40.644-136.175,3.234l-12.083,9.387c3.208,12.322,9.916,23.552,19.712,32.503
+				l6.349,5.794c0.06,0.06,0.128,0.111,0.196,0.171c35.866,30.788,81.468,46.063,126.771,46.063
+				c48.597,0,96.845-17.587,132.318-52.471c11.819-11.844,18.586-26.999,19.473-43.127l-2.79,2.15
+				C256.529,465.402,200.516,464.054,151.466,414.757z"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8zM9 8V6a3 3 0 016 0v2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.5 7.5h.01"/></symbol>
+<symbol id="tw" viewBox="0 0 24 24"><path d="M22 6c-.8.4-1.6.6-2.5.7a4.2 4.2 0 00-7.2 3.8C8.7 10.3 5.600 8.700 3.500 6c-1.1 2-.5 4.400 1.300 5.6-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.4 4.1-.6.2-1.2.2-1.9.1.6 1.700 2.100 2.9 3.900 2.9A8.500 8.500 0 012 20a12 12 0 0018.5-10.6c.8-.6 1.5-1.4 2-2.2"/></symbol>
+<symbol id="th" viewBox="0 0 24 24"><path d="M18.5 8C17.400 4.800 15 3 12 3c-4.500 0-7 3.500-7 9s2.5 9 7 9c3.800 0 6.500-2.2 6.500-5.100 0-2.700-2.400-4.200-5.600-4.200-2.200 0-3.700 1.2-3.700 2.800 0 1.500 1.3 2.600 3 2.600 2.500 0 3.800-2 3.800-4.600 0-2.400-1.600-4-4-4-1.400 0-2.500.6-3.200 1.600"/></symbol>
+</svg>
+
+<a class="skip" href="#menu-kopi">Lewati ke menu</a>
+<header id="hdr">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#bean"/></svg>pokebub</a>
+  <nav class="nav" aria-label="Utama"><a href="#menu-kopi">Menu</a><a href="#tentang">About</a><a href="#kontak">Contact</a></nav>
+  <div class="actions">
+    <button class="cartbtn" data-open="cart" aria-label="Buka keranjang"><svg class="i" aria-hidden="true"><use href="#bag"/></svg><span class="t">Keranjang</span><span class="badge num" id="count">0</span></button>
+    <button class="menubtn" data-open="menu">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero" id="hero">
+  <div class="bg"></div><div class="scrim"></div><div class="grid"></div><div class="light" id="light"></div>
+  <div class="copy wrap">
+    <span class="pill"><i><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Kedai Kopi Jakarta</span>
+    <h1><span>Kopi Enak, Camilan Pas,</span><span>Satu Keranjang</span></h1>
+    <p class="intro">Pilih biji kopi, minuman, dan makanan favoritmu. Total harga dan diskon paket langsung terhitung.</p>
+    <div class="cta">
+      <a class="btn ink" href="#menu-kopi">Lihat Menu<span class="disc"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <a class="btn second" href="#paket">Paket 3 Kopi</a>
+    </div>
+  </div>
+  <div class="stacks">
+    <div class="side" aria-hidden="true"><div class="rim"><div class="face">
+      <div class="cap">Teman minum kopi</div>
+      <div class="row line"><img class="thumb" src="img/burger.jpg" alt=""><div><div class="ui">Burger</div><div class="cap num">Rp25.000</div></div></div>
+      <div class="row line"><img class="thumb" src="img/seblak.jpg" alt=""><div><div class="ui">Seblak</div><div class="cap num">Rp25.000</div></div></div>
+    </div></div></div>
+    <div><div class="rim"><div class="face">
+      <div class="row between"><div class="ui">Paket 3 Kopi</div><span class="ok">Hemat Rp25.000</span></div>
+      <div class="row line"><img class="thumb" src="img/charizard.jpg" alt="" style="object-position:50% 62%"><div><div class="ui">Charizard</div><div class="cap">Dark Roast</div></div></div>
+      <div class="row line"><img class="thumb" src="img/gengar.jpg" alt="" style="object-position:50% 62%"><div><div class="ui">Gengar</div><div class="cap">Night Blend</div></div></div>
+      <div class="row line"><img class="thumb" src="img/pikachu.jpg" alt="" style="object-position:50% 62%"><div><div class="ui">Pikachu</div><div class="cap">Light Roast</div></div></div>
+    </div></div></div>
+    <div class="side" aria-hidden="true"><div class="rim"><div class="face">
+      <div class="cap">Total paket</div>
+      <div class="fig num">Rp125.000</div>
+      <div class="row between line cap"><span>Harga normal</span><s class="num">Rp150.000</s></div>
+      <div class="row between line cap"><span>Diskon paket</span><span class="num">−Rp25.000</span></div>
+    </div></div></div>
+  </div>
+</div>
+
+<section id="menu-kopi" class="wrap">
+  <div class="head">
+    <span class="pill"><i><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Menu Kami</span>
+    <h2>Temukan <em>Rasa Favorit</em> Kamu</h2>
+    <p>Kopi dan makanan tersusun rapi. Ketuk “Detail” untuk rasa, sajian, dan rating. Rating masih data contoh.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Saring menu">
+    <button aria-pressed="true" data-f="all">Semua</button><button aria-pressed="false" data-f="kopi">Kopi</button><button aria-pressed="false" data-f="makanan">Makanan</button>
+  </div>
+  <div class="group" data-g="kopi">
+    <div class="row"><h3>Biji Kopi</h3><span class="tag num">Rp50.000 per bungkus</span></div>
+    <div class="beans" id="g-biji"></div>
+    <div class="on-sky bundle" id="paket">
+      <img src="img/bundle.jpg" alt="Tiga bungkus kopi: Charizard, Gengar, dan Pikachu">
+      <div class="t">
+        <span class="pill"><i><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Paket Lengkap</span>
+        <h2>Tiga Kopi, Lebih Hemat</h2>
+        <p>Charizard, Gengar, dan Pikachu masing-masing satu bungkus. Diskon otomatis masuk di keranjang.</p>
+        <div class="row" style="align-items:baseline;flex-wrap:wrap"><span class="fig num">Rp125.000</span><s class="num">Rp150.000</s></div>
+        <button class="btn ink" id="addbundle">Tambah Paket<span class="disc"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="group" data-g="kopi">
+    <div class="row"><h3>Kopi & Minuman</h3><span class="tag num">Rp25.000</span></div>
+    <div class="list" id="g-minum"></div>
+  </div>
+  <div class="group" data-g="makanan">
+    <div class="row"><h3>Makanan</h3><span class="tag num">Rp25.000</span></div>
+    <div class="list" id="g-makan"></div>
+  </div>
+</section>
+
+<section id="tentang" class="wrap split">
+  <img src="img/about.jpg" alt="Secangkir latte dengan latte art di meja gelap">
+  <div class="head">
+    <span class="pill"><i><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>About</span>
+    <h2>Tempat Santai untuk <em>Ngopi Enak</em></h2>
+    <p>Pokebub menyajikan biji kopi pilihan, minuman segar, dan makanan yang pas untuk teman ngobrol, kerja, atau sekadar istirahat sebentar.</p>
+    <ul class="checks">
+      <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Tiga karakter biji kopi: dark, night blend, light</li>
+      <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Minuman dan makanan mulai Rp25.000</li>
+      <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Paket tiga kopi Rp125.000</li>
+    </ul>
+  </div>
+</section>
+
+<section id="kontak" class="wrap">
+  <div class="head">
+    <span class="pill"><i><svg class="i" aria-hidden="true"><use href="#check"/></svg></i>Contact</span>
+    <h2>Mampir atau <em>Sapa Kami</em></h2>
+  </div>
+  <div class="contact">
+    <div class="tray"><div class="card">
+      <span class="icon"><svg class="i" aria-hidden="true"><use href="#pin"/></svg></span>
+      <h3>Alamat Toko</h3>
+      <address>Jl. Kemang Raya No. 00<br>Jakarta Selatan 12730</address>
+      <p class="cap">Alamat contoh. Ganti dengan alamat toko yang asli.</p>
+    </div></div>
+    <div class="tray"><div class="card social">
+      <h3>Media Sosial</h3>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="icon"><svg class="i" aria-hidden="true"><use href="#ig"/></svg></span><span>Instagram<br><span class="cap">@namaakun</span></span><svg class="i go" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="https://x.com/" target="_blank" rel="noopener"><span class="icon"><svg class="i" aria-hidden="true"><use href="#tw"/></svg></span><span>Twitter (X)<br><span class="cap">@namaakun</span></span><svg class="i go" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="https://www.threads.com/" target="_blank" rel="noopener"><span class="icon"><svg class="i" aria-hidden="true"><use href="#th"/></svg></span><span>Threads<br><span class="cap">@namaakun</span></span><svg class="i go" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cap"><span>© 2026 Pokebub</span><span>Rating, alamat, dan akun sosial adalah contoh</span><a class="link" href="#top">Kembali ke atas</a></div>
+  <div class="word" aria-hidden="true">pokebub</div>
+</footer>
+
+<dialog id="cart" aria-labelledby="ct">
+  <div class="dh"><h3 id="ct">Keranjang Belanja</h3><button class="close" data-close aria-label="Tutup keranjang"><svg class="i"><use href="#x"/></svg></button></div>
+  <div class="items" id="items"></div>
+  <div class="sum" id="sum"></div>
+</dialog>
+<dialog id="detail" aria-labelledby="dt"></dialog>
+<dialog id="menu" aria-label="Menu navigasi">
+  <div class="row between"><span class="brand"><svg aria-hidden="true" style="color:var(--primary)"><use href="#bean"/></svg>pokebub</span><button class="close" data-close aria-label="Tutup menu"><svg class="i"><use href="#x"/></svg></button></div>
+  <a class="l" href="#menu-kopi">Menu</a><a class="l" href="#tentang">About</a><a class="l" href="#kontak">Contact</a>
+  <button class="btn primary" data-open="cart" style="width:100%;margin-top:32px">Buka Keranjang</button>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+// Ubah data produk di sini: nama, harga, rating, deskripsi.
+const P=[
+ {id:'charizard',g:'biji',n:'Charizard',s:'Dark Roast',h:50000,r:4.9,d:'Sangrai gelap dengan badan tebal dan sisa rasa cokelat pahit.',i:[['Rasa','Cokelat hitam, smoky'],['Cocok untuk','Tubruk, espresso']]},
+ {id:'gengar',g:'biji',n:'Gengar',s:'Night Blend',h:50000,r:4.8,d:'Racikan malam yang halus, manisnya seperti karamel gosong.',i:[['Rasa','Karamel, rempah'],['Cocok untuk','French press, kopi susu']]},
+ {id:'pikachu',g:'biji',n:'Pikachu',s:'Light Roast',h:50000,r:4.7,d:'Sangrai terang yang segar dengan keasaman cerah.',i:[['Rasa','Jeruk, madu'],['Cocok untuk','V60, cold brew']]},
+ {id:'espresso',g:'minum',n:'Espresso',s:'Kopi panas',h:25000,r:4.8,d:'Satu shot pekat dengan crema lembut.',i:[['Sajian','Panas'],['Isi','Espresso, sedikit busa susu']]},
+ {id:'matcha',g:'minum',n:'Es Matcha Latte',s:'Non-kopi, dingin',h:25000,r:4.7,d:'Matcha creamy dengan es batu, manisnya pas.',i:[['Sajian','Dingin'],['Isi','Matcha, susu, es']]},
+ {id:'snack',g:'makan',n:'Snack Platter',s:'Untuk berbagi',h:25000,r:4.6,d:'Kentang goreng, sosis, nugget stik, dan cireng dengan dua saus.',i:[['Rasa','Gurih'],['Porsi','1–2 orang']]},
+ {id:'seblak',g:'makan',n:'Seblak Seafood',s:'Berkuah pedas',h:25000,r:4.8,d:'Kuah kencur pedas dengan udang, kerupuk, dan mi.',i:[['Rasa','Pedas, gurih'],['Porsi','1 orang']]},
+ {id:'burger',g:'makan',n:'Beef Burger',s:'Daging dan keju',h:25000,r:4.7,d:'Patty sapi, keju leleh, sayuran segar, dan saus.',i:[['Rasa','Gurih, juicy'],['Porsi','1 orang']]},
+ {id:'cilok',g:'makan',n:'Cilok Ayam Kriwil',s:'Jajanan kenyal',h:25000,r:4.6,d:'Cilok ayam bertekstur kriwil dengan tahu dan bawang goreng.',i:[['Rasa','Gurih'],['Porsi','1 orang']]}
+];
+const BUNDLE=['charizard','gengar','pikachu'],BUNDLE_PRICE=125000;
+const $=s=>document.querySelector(s),by=id=>P.find(p=>p.id===id);
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const ico=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const rate=r=>`<div class="rate num" aria-label="Rating contoh ${String(r).replace('.',',')} dari 5"><i class="stars" style="--p:${r*20}%"></i>${r.toFixed(1).replace('.',',')}<span>/ 5</span></div>`;
+document.documentElement.style.setProperty('--star',`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.6 7 .8-5.200 4.800 1.400 7.100L12 17.700 5.800 21.300l1.400-7.100L2 9.400l7-.8z'/%3E%3C/svg%3E")`);
+
+P.forEach(p=>{
+  const photo=`<img class="photo" src="img/${p.id}.jpg" alt="${p.n}">`;
+  const text=`<h3>${p.n}</h3><div class="cap">${p.s}</div>${rate(p.r)}<div class="price num">${rp(p.h)}</div>
+  <div class="foot"><button class="link" data-detail="${p.id}" aria-label="Detail ${p.n}">Detail ${ico('arrow')}</button><button class="btn primary add" data-add="${p.id}" aria-label="Tambah ${p.n} ke keranjang">${ico('plus')}Tambah</button></div>`;
+  $('#g-'+p.g).insertAdjacentHTML('beforeend',`<article class="tray${p.id==='gengar'?' featured':''}"><div class="card">${photo}${p.g==='biji'?text:`<div class="body">${text}</div>`}</div></article>`);
+});
+
+let cart={};
+try{const s=JSON.parse(localStorage.getItem('pokebub-cart'))||{};for(const k in s)if(by(k)&&s[k]>0)cart[k]=Math.min(99,Math.floor(s[k]))}catch(e){}
+let confirmClear=false;
+
+function totals(){
+  let sub=0,count=0;
+  for(const k in cart){sub+=by(k).h*cart[k];count+=cart[k]}
+  const sets=Math.min(...BUNDLE.map(k=>cart[k]||0));
+  const disc=sets*(BUNDLE.reduce((a,k)=>a+by(k).h,0)-BUNDLE_PRICE);
+  return{sub,count,sets,disc,total:sub-disc};
+}
+function render(){
+  const t=totals(),ids=Object.keys(cart);
+  $('#count').textContent=t.count;
+  const missing=BUNDLE.filter(k=>!cart[k]);
+  $('#items').innerHTML=ids.length?ids.map(k=>{const p=by(k),q=cart[k];return `<div class="item">
+    <img src="img/${k}.jpg" alt="${p.n}"><div><div class="ui">${p.n}</div><div class="cap num">${rp(p.h)} per item</div></div>
+    <button class="del" data-del="${k}" aria-label="Hapus ${p.n}">${ico('trash')}</button>
+    <div class="qtyrow"><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Kurangi ${p.n}" ${q<2?'disabled':''}>${ico('minus')}</button><output class="num" aria-label="Jumlah">${q}</output><button data-q="${k}" data-d="1" aria-label="Tambah ${p.n}">${ico('plus')}</button></div><strong class="num">${rp(p.h*q)}</strong></div></div>`}).join('')
+    +(missing.length&&missing.length<3?`<div class="hint">Tambah ${missing.map(k=>by(k).n).join(' dan ')} untuk harga paket Rp125.000.</div>`:'')
+    :`<div class="empty">${ico('bag')}<p>Keranjang masih kosong.</p><button class="btn second" data-close data-go>Lihat Menu</button></div>`;
+  $('#sum').hidden=!ids.length;
+  $('#sum').innerHTML=`<div class="row"><span>Subtotal (${t.count} item)</span><span class="num">${rp(t.sub)}</span></div>
+   ${t.disc?`<div class="row disc-row"><span>Diskon paket 3 kopi (${t.sets}×)</span><span class="num">−${rp(t.disc)}</span></div>`:''}
+   <div class="row line" style="margin:0"><strong>Total Harga</strong><span class="fig num">${rp(t.total)}</span></div>
+   <button class="btn second" id="clear" style="color:var(--error)">${confirmClear?'Ketuk lagi untuk menghapus semua':'Hapus Semua'}</button>`;
+  try{localStorage.setItem('pokebub-cart',JSON.stringify(cart))}catch(e){}
+}
+let tt;
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
+function add(k,n=1){cart[k]=Math.max(1,Math.min(99,(cart[k]||0)+n))}
+
+function detail(k){
+  const p=by(k),d=$('#detail');
+  d.innerHTML=`<div class="face"><img src="img/${k}.jpg" alt="${p.n}"><div class="info">
+   <div class="row between"><h3 id="dt">${p.n}</h3><button class="close" data-close aria-label="Tutup detail">${ico('x')}</button></div>
+   <div class="cap">${p.s}</div>${rate(p.r)}<p>${p.d}</p><dl>${p.i.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>
+   <div class="foot"><span class="price num">${rp(p.h)}</span><button class="btn primary add" data-add="${k}" data-close>${ico('plus')}Tambah</button></div></div></div>`;
+  d.showModal();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');
+  if(e.target.tagName==='DIALOG'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();return}
+  if(!b)return;
+  if(b.id!=='clear')confirmClear=false;
+  const d=b.dataset;
+  if(d.add){add(d.add);render();toast(by(d.add).n+' masuk keranjang')}
+  if(d.detail)detail(d.detail);
+  if(d.q){add(d.q,+d.d);render();$(`[data-q="${d.q}"][data-d="${d.d}"]:not(:disabled)`)?.focus()}
+  if(d.del){const n=by(d.del).n;delete cart[d.del];render();toast(n+' dihapus');$('#cart .close').focus()}
+  if(b.id==='addbundle'){BUNDLE.forEach(k=>add(k));render();toast('Paket 3 kopi masuk keranjang')}
+  if(b.id==='clear'){if(confirmClear){cart={};confirmClear=false;render();$('#cart .close').focus()}else{confirmClear=true;render();$('#clear').focus()}}
+  if('close' in d||b.matches('#menu a'))b.closest('dialog')?.close();
+  if('go' in d)location.hash='menu-kopi';
+  if(d.open){document.querySelectorAll('dialog[open]').forEach(x=>x.close());confirmClear=false;render();$('#'+d.open).showModal()}
+  if(d.f){document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-g]').forEach(g=>g.hidden=d.f!=='all'&&g.dataset.g!==d.f)}
+});
+const onScroll=()=>$('#hdr').classList.toggle('float',scrollY>8);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#hero').addEventListener('pointermove',e=>{const r=$('#hero').getBoundingClientRect(),l=$('#light');l.style.left=e.clientX-r.left+'px';l.style.top=e.clientY-r.top+'px'});
+render();
+</script>
+</body>
+</html>
